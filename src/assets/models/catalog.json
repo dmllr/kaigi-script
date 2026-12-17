@@ -1,0 +1,772 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "id": "silero-vad",
+      "version": "v4",
+      "kind": "VOICE_DETECTOR",
+      "engine": "silero",
+      "tier": "standard",
+      "languages": [],
+      "license": "MIT",
+      "displayName": "Silero Voice Activity Detector",
+      "description": "Detects when people start and stop speaking so silence is skipped and sentences are split cleanly.",
+      "installedBytes": 643854,
+      "artifacts": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+          "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+          "bytes": 643854,
+          "unpack": {
+            "type": "file",
+            "name": "silero_vad.onnx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gtcrn",
+      "version": "simple",
+      "kind": "DENOISER",
+      "engine": "gtcrn",
+      "tier": "standard",
+      "languages": [],
+      "license": "MIT",
+      "displayName": "Light Noise Suppressor (GTCRN)",
+      "description": "Ultra-light neural denoiser (~0.5 MB) used automatically on the voice detector in noisy rooms while keeping speech recognition clean.",
+      "installedBytes": 535638,
+      "artifacts": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/gtcrn_simple.onnx",
+          "sha256": "e77603ac0c23dac3227dd2d7135b3a585cbee2679048aecfa886657d3ae1b534",
+          "bytes": 535638,
+          "unpack": {
+            "type": "file",
+            "name": "gtcrn_simple.onnx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dpdfnet2",
+      "version": "v2",
+      "kind": "DENOISER",
+      "engine": "dpdfnet",
+      "tier": "large",
+      "languages": [],
+      "license": "MIT",
+      "displayName": "Deep Spectral Denoiser (DPDFNet-2)",
+      "description": "Heavier dual-path spectral noise remover (~10 MB) for manual testing in very loud environments; uses more CPU and may soften speech details.",
+      "installedBytes": 10249356,
+      "artifacts": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/dpdfnet2.onnx",
+          "sha256": "ce35d6025fc71df0ef10d1540e1b7916837bbfe5f6896deb744508d2cad487a9",
+          "bytes": 10249356,
+          "unpack": {
+            "type": "file",
+            "name": "dpdfnet2.onnx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "campplus",
+      "version": "zh-en-advanced",
+      "kind": "SPEAKER_EMBEDDING",
+      "engine": "3dspeaker",
+      "tier": "standard",
+      "languages": [],
+      "license": "Apache-2.0",
+      "displayName": "Balanced Speaker ID (CAM++)",
+      "description": "Recommended voice fingerprint model (~28 MB). Separates speakers reliably at low CPU cost.",
+      "installedBytes": 28281165,
+      "artifacts": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+          "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+          "bytes": 28281165,
+          "unpack": {
+            "type": "file",
+            "name": "speaker.onnx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eres2netv2",
+      "version": "zh-cn-common",
+      "kind": "SPEAKER_EMBEDDING",
+      "engine": "3dspeaker",
+      "tier": "large",
+      "languages": [],
+      "license": "Apache-2.0",
+      "displayName": "High-Detail Speaker ID (ERes2NetV2)",
+      "description": "Larger multi-scale voice fingerprint model (~71 MB). Heavier on CPU; optional alternative for long recordings.",
+      "installedBytes": 71441527,
+      "artifacts": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_eres2netv2_sv_zh-cn_16k-common.onnx",
+          "sha256": "eda0bf86422a9725a3523d5a1d3d75dedf340664e0ba65cfc1c7b2a78b6cf0b5",
+          "bytes": 71441527,
+          "unpack": {
+            "type": "file",
+            "name": "speaker.onnx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "titanet-small",
+      "version": "en",
+      "kind": "SPEAKER_EMBEDDING",
+      "engine": "nemo_speaker",
+      "tier": "fast",
+      "languages": [],
+      "license": "CC-BY-4.0",
+      "displayName": "Lightweight Speaker ID (NVIDIA TitaNet-Small)",
+      "description": "Fast speaker fingerprint model (~40 MB) trained on English speech; very low latency per utterance.",
+      "installedBytes": 40257283,
+      "artifacts": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/nemo_en_titanet_small.onnx",
+          "sha256": "ad4a1802485d8b34c722d2a9d04249662f2ece5d28a7a039063ca22f515a789e",
+          "bytes": 40257283,
+          "unpack": {
+            "type": "file",
+            "name": "speaker.onnx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parakeet-ja",
+      "version": "35000",
+      "kind": "RECOGNIZER",
+      "engine": "nemo_ctc",
+      "tier": "accurate",
+      "languages": ["ja"],
+      "license": "CC-BY-4.0",
+      "displayName": "NVIDIA Parakeet 0.6B (Japanese, Accurate)",
+      "description": "Highest-accuracy Japanese meeting recognizer (~625 MB). Excels on quiet and distant speakers and uses tail recovery for long turns.",
+      "installedBytes": 655571161,
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt_ctc-0.6b-ja-35000-int8/resolve/bef18eb066808c90bd0f5df5be685767b0732de8/model.int8.onnx",
+          "sha256": "3addd00ef5bd1742078389e540b77394e4a508bdf2f4c9ad1b4a76d93e76598e",
+          "bytes": 655542604,
+          "unpack": {
+            "type": "file",
+            "name": "model.int8.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt_ctc-0.6b-ja-35000-int8/resolve/bef18eb066808c90bd0f5df5be685767b0732de8/tokens.txt",
+          "sha256": "732f64c53909f2620c713f4106b487d92e6f54a6915b3cd3d1dbd32f9f4f392a",
+          "bytes": 28557,
+          "unpack": {
+            "type": "file",
+            "name": "tokens.txt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sensevoice-small",
+      "version": "2024-07-17",
+      "kind": "RECOGNIZER",
+      "engine": "sensevoice",
+      "tier": "fast",
+      "languages": ["ja", "en", "zh", "ko"],
+      "license": "FunASR Model License",
+      "displayName": "SenseVoice Small (Fast, Punctuated)",
+      "description": "Fast, compact recognizer (~230 MB) for Japanese, English, Chinese, and Korean with automatic punctuation.",
+      "installedBytes": 239549735,
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/2365baeacb507f821a0c8120fcee3d484dba7a07/model.int8.onnx",
+          "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+          "bytes": 239233841,
+          "unpack": {
+            "type": "file",
+            "name": "model.int8.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/2365baeacb507f821a0c8120fcee3d484dba7a07/tokens.txt",
+          "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+          "bytes": 315894,
+          "unpack": {
+            "type": "file",
+            "name": "tokens.txt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reazon-ja-en",
+      "version": "2025-01-17",
+      "kind": "RECOGNIZER",
+      "engine": "transducer",
+      "tier": "ultra_fast",
+      "languages": ["ja"],
+      "license": "Apache-2.0",
+      "displayName": "ReazonSpeech Zipformer (Japanese, Ultra-Fast)",
+      "description": "Battery-friendly bilingual Japanese/English recognizer (~74 MB). Very low CPU usage for older phones or long meetings.",
+      "installedBytes": 77101541,
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-ja-en-reazonspeech-2025-01-17/resolve/main/encoder-epoch-35-avg-1.int8.onnx",
+          "sha256": "ead1579e118b821a767242a8eb9272634b0e63ba16f8dfc4d126732406eae268",
+          "bytes": 70876409,
+          "unpack": {
+            "type": "file",
+            "name": "encoder.int8.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-ja-en-reazonspeech-2025-01-17/resolve/main/decoder-epoch-35-avg-1.onnx",
+          "sha256": "90b60985672df5023e187e9d25aa2dc93abc4286bfacf71a35a78a6b76d88df5",
+          "bytes": 5165084,
+          "unpack": {
+            "type": "file",
+            "name": "decoder.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-ja-en-reazonspeech-2025-01-17/resolve/main/joiner-epoch-35-avg-1.int8.onnx",
+          "sha256": "c7f4ba40a8ae307a6c30b5c06e2570add04466bcb45bab62699f0ec5d00ed495",
+          "bytes": 1033417,
+          "unpack": {
+            "type": "file",
+            "name": "joiner.int8.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-ja-en-reazonspeech-2025-01-17/resolve/main/tokens.txt",
+          "sha256": "144f8a4f639373a1bdf7eabb2437482ef64b0cc5db24ad27cce65f293e4faa24",
+          "bytes": 26631,
+          "unpack": {
+            "type": "file",
+            "name": "tokens.txt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gigaam-v3-ru",
+      "version": "4fb5407ff028",
+      "kind": "RECOGNIZER",
+      "engine": "nemo_ctc",
+      "tier": "accurate",
+      "languages": ["ru"],
+      "license": "MIT",
+      "displayName": "GigaAM v3 (Russian, Accurate)",
+      "description": "Fast, dedicated Russian speech recognizer (~215 MB) with built-in punctuation and low far-field error rates.",
+      "installedBytes": 224895668,
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-ctc-punct-giga-am-v3-russian-2025-12-16/resolve/4fb5407ff028a69fec516cdf4c10fac9ddea7c16/model.int8.onnx",
+          "sha256": "d5fea8df94263c285e54b21e5774b707c707192d3bdbeffd7b1eb07fb6743b35",
+          "bytes": 224893661,
+          "unpack": {
+            "type": "file",
+            "name": "model.int8.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-ctc-punct-giga-am-v3-russian-2025-12-16/resolve/4fb5407ff028a69fec516cdf4c10fac9ddea7c16/tokens.txt",
+          "sha256": "142de7570b3de5b3035ce111a89c228e80e6085273731d944093ddf24fa539cd",
+          "bytes": 2007,
+          "unpack": {
+            "type": "file",
+            "name": "tokens.txt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "whisper-small",
+      "version": "8f3c18b358db",
+      "kind": "RECOGNIZER",
+      "engine": "whisper",
+      "tier": "accurate",
+      "languages": ["en", "zh", "ko", "es", "fr", "de", "it", "pt", "ru", "uk", "nl", "pl", "hi", "ar", "id", "vi", "tr"],
+      "license": "MIT",
+      "displayName": "Whisper Small (Multilingual, Accurate)",
+      "description": "High-accuracy multilingual speech recognizer (~358 MB) with punctuation across major world languages.",
+      "installedBytes": 375485327,
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-encoder.int8.onnx",
+          "sha256": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9",
+          "bytes": 112442483,
+          "unpack": {
+            "type": "file",
+            "name": "encoder.int8.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-decoder.int8.onnx",
+          "sha256": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee",
+          "bytes": 262226114,
+          "unpack": {
+            "type": "file",
+            "name": "decoder.int8.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-tokens.txt",
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126",
+          "bytes": 816730,
+          "unpack": {
+            "type": "file",
+            "name": "tokens.txt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "whisper-base",
+      "version": "bb53ee204431",
+      "kind": "RECOGNIZER",
+      "engine": "whisper",
+      "tier": "fast",
+      "languages": ["en", "zh", "ko", "es", "fr", "de", "it", "pt", "ru", "uk", "nl", "pl", "hi", "ar", "id", "vi", "tr"],
+      "license": "MIT",
+      "displayName": "Whisper Base (Multilingual, Fast)",
+      "description": "Compact multilingual speech recognizer (~153 MB) for faster decoding and lower memory usage.",
+      "installedBytes": 160609290,
+      "artifacts": [
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-encoder.int8.onnx",
+          "sha256": "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11",
+          "bytes": 29120534,
+          "unpack": {
+            "type": "file",
+            "name": "encoder.int8.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-decoder.int8.onnx",
+          "sha256": "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d",
+          "bytes": 130672026,
+          "unpack": {
+            "type": "file",
+            "name": "decoder.int8.onnx"
+          }
+        },
+        {
+          "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-tokens.txt",
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126",
+          "bytes": 816730,
+          "unpack": {
+            "type": "file",
+            "name": "tokens.txt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-ja-en",
+      "version": "1a906cfaaf7c",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["ja", "en"],
+      "license": "Apache-2.0",
+      "displayName": "Japanese to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from Japanese to English (~106 MB).",
+      "installedBytes": 111113570,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/onnx/encoder_model_quantized.onnx", "sha256": "345262b16bcdda1468b0f3380c112b7ce79f731176b4b1d21f6edd5b2ae0d25c", "bytes": 50705822, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/onnx/decoder_model_merged_quantized.onnx", "sha256": "b304d0014e4e1575437b6af95467b6cb54405d923732d8359113bd6dbbee93c0", "bytes": 58001744, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/source.spm", "sha256": "d0b5c3b10b5959f056ff2c86e2f2356129242ff1fc72d3a4a34d6a8c0eee4e57", "bytes": 781853, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/vocab.json", "sha256": "a1667b43d021e09c76f385101bd473f20b5691a12cdca7dda43e4a8daff20021", "bytes": 1622775, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-ja-en/resolve/1a906cfaaf7c8f4193f67f5885c082aa6dbd9d16/config.json", "sha256": "d35476f1d3858883feec67e5a63ddc387452a70fda9c8e26db99c71aa2ad6a34", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-ja",
+      "version": "225fd3c2970d",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "ja"],
+      "license": "Apache-2.0",
+      "displayName": "English to Japanese (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to Japanese (~237 MB).",
+      "installedBytes": 248805768,
+      "artifacts": [
+        {"url": "https://huggingface.co/Kadonox/opus-tatoeba-en-ja-onnx/resolve/225fd3c2970d899c05b4ddde2fdeda2ffdc8a69e/onnx/encoder_model_quantized.onnx", "sha256": "c212d5d3fd86f01c8d3ff58bdb5675483664721bdb688a711eb444f1cabd93d2", "bytes": 52875078, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Kadonox/opus-tatoeba-en-ja-onnx/resolve/225fd3c2970d899c05b4ddde2fdeda2ffdc8a69e/onnx/decoder_model_merged_quantized.onnx", "sha256": "906fa187a520ee2189af5da0104bb09d6e3806b00c30655f278d5ae1503708d7", "bytes": 193290224, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Kadonox/opus-tatoeba-en-ja-onnx/resolve/225fd3c2970d899c05b4ddde2fdeda2ffdc8a69e/source.spm", "sha256": "e3fd0f2a618eaf9d0216d869b5904af7af2db87d2c561745f4cc21e363be4a75", "bytes": 807923, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Kadonox/opus-tatoeba-en-ja-onnx/resolve/225fd3c2970d899c05b4ddde2fdeda2ffdc8a69e/vocab.json", "sha256": "aec76f234028f99a5074d2d77f75a4a7c88735cef6ad39ce6a86ad52b5add3b0", "bytes": 1831457, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Kadonox/opus-tatoeba-en-ja-onnx/resolve/225fd3c2970d899c05b4ddde2fdeda2ffdc8a69e/config.json", "sha256": "216181f6bb3caf782b1e9e5a737268164a7c71622f760609fcb2dd42c06eac23", "bytes": 1086, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-de",
+      "version": "1ca130c44c4c",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "de"],
+      "license": "CC-BY-4.0",
+      "displayName": "English to German (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to German (~103 MB).",
+      "installedBytes": 108178682,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/1ca130c44c4c5441ef16d48aae521a424ab644f7/onnx/encoder_model_quantized.onnx", "sha256": "15834b45fabd2dfb8c6c029b3ca3e7289aeefd90ece798ce42bcf548d1bd3b8d", "bytes": 49366942, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/1ca130c44c4c5441ef16d48aae521a424ab644f7/onnx/decoder_model_merged_quantized.onnx", "sha256": "8b46a825964cdd182fe47cc780f0fb87d357eae1f47cf20aa63c1c09be5b510c", "bytes": 56652404, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/1ca130c44c4c5441ef16d48aae521a424ab644f7/source.spm", "sha256": "678f2a1177d8389f67b66299762dcc4fc567e89b07e212ba91b0c56daecf47ce", "bytes": 768489, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/1ca130c44c4c5441ef16d48aae521a424ab644f7/vocab.json", "sha256": "d5acea957b265a78554999144459c5e391e0df525864edc8287bc090290baa44", "bytes": 1389436, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-de/resolve/1ca130c44c4c5441ef16d48aae521a424ab644f7/config.json", "sha256": "517955ebf66cd6523f9982851dd41771b74fb2d9c00b4933ba2922ac7a63336f", "bytes": 1411, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-de-en",
+      "version": "399dfd687067",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["de", "en"],
+      "license": "Apache-2.0",
+      "displayName": "German to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from German to English (~103 MB).",
+      "installedBytes": 108207003,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/399dfd68706739fffd503f876093e455ae268a06/onnx/encoder_model_quantized.onnx", "sha256": "4cedda8f8c89b72a42b3c6cd1e7a27f2de24457093e3bf80cb3e46829641fcd8", "bytes": 49366942, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/399dfd68706739fffd503f876093e455ae268a06/onnx/decoder_model_merged_quantized.onnx", "sha256": "4712800584b2d77c2f9e620bf29523e2b20b62f65ade5011ee01780e2b0ea5d3", "bytes": 56652404, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/399dfd68706739fffd503f876093e455ae268a06/source.spm", "sha256": "bbd1f495eea99c8e21ae086d9146e0fa7b096c3dfdd9ba07ab8b631889df5c9b", "bytes": 796845, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/399dfd68706739fffd503f876093e455ae268a06/vocab.json", "sha256": "d5acea957b265a78554999144459c5e391e0df525864edc8287bc090290baa44", "bytes": 1389436, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-de-en/resolve/399dfd68706739fffd503f876093e455ae268a06/config.json", "sha256": "6754743ec4754957d8552dad869d1314f3af6626b67446ec4cebe5e2fbaa0fc4", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-fr",
+      "version": "28726206f808",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "fr"],
+      "license": "Apache-2.0",
+      "displayName": "English to French (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to French (~105 MB).",
+      "installedBytes": 109709912,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/28726206f80896b90035bd99cccd5cc1e151f916/onnx/encoder_model_quantized.onnx", "sha256": "0a81bdba62f53223740a8c6c6f58e716eba8ea1f92dfa569caf27ed5e3b6a0f7", "bytes": 50090398, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/28726206f80896b90035bd99cccd5cc1e151f916/onnx/decoder_model_merged_quantized.onnx", "sha256": "333b244bce16023df04541c8cf9fd60aec9b0569da393c4b831d561897b0bda8", "bytes": 57381512, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/28726206f80896b90035bd99cccd5cc1e151f916/source.spm", "sha256": "173e9f493a668fe396d599e28d414a201193094e6ffd7a4678e5aab0f6d3d838", "bytes": 778395, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/28726206f80896b90035bd99cccd5cc1e151f916/vocab.json", "sha256": "f2ba9c69ae20f96b8bd821239a9152be422394f980350b77907cffc183db5f2d", "bytes": 1458196, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-fr/resolve/28726206f80896b90035bd99cccd5cc1e151f916/config.json", "sha256": "b522b73fcc86f77981349c1df2a2e041eed0dbcbea4acf2635019cf21d51ffc0", "bytes": 1411, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-fr-en",
+      "version": "6b166a182780",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["fr", "en"],
+      "license": "Apache-2.0",
+      "displayName": "French to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from French to English (~105 MB).",
+      "installedBytes": 109733914,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/6b166a182780e118c997879d0ad5be4b53671644/onnx/encoder_model_quantized.onnx", "sha256": "e727cb26ac6bf816394c49671af69c9ae5798868fed1e40849872415dffc1772", "bytes": 50090398, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/6b166a182780e118c997879d0ad5be4b53671644/onnx/decoder_model_merged_quantized.onnx", "sha256": "73bc7ac8e29c42e6f212ebcc29a2991d3646a04aabb642c0036aa54b40e4e1a9", "bytes": 57381512, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/6b166a182780e118c997879d0ad5be4b53671644/source.spm", "sha256": "78d0e717c77053f1c4b856d8661d9cb87c64f083a35418c087b9146300e4f585", "bytes": 802397, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/6b166a182780e118c997879d0ad5be4b53671644/vocab.json", "sha256": "f2ba9c69ae20f96b8bd821239a9152be422394f980350b77907cffc183db5f2d", "bytes": 1458196, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-fr-en/resolve/6b166a182780e118c997879d0ad5be4b53671644/config.json", "sha256": "6c2851f154d7b88c7767e4fdcf8a5694a36a456bfa6cbcde1b13fdbade3b56f6", "bytes": 1411, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-es",
+      "version": "4b002a4c7edd",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "es"],
+      "license": "Apache-2.0",
+      "displayName": "English to Spanish (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to Spanish (~110 MB).",
+      "installedBytes": 115635694,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/4b002a4c7edd54a7ced58877258b87f7efd3f892/onnx/encoder_model_quantized.onnx", "sha256": "03434edd1147e6c49e22066e9dc5888235e99cc35a6711d1c4ea5b06455d5da9", "bytes": 52899742, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/4b002a4c7edd54a7ced58877258b87f7efd3f892/onnx/decoder_model_merged_quantized.onnx", "sha256": "58ee5ddd6e22d1693d8722b90c1486afb93700a4376cf28fd74175052ad530ae", "bytes": 60212804, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/4b002a4c7edd54a7ced58877258b87f7efd3f892/source.spm", "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791", "bytes": 801636, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/4b002a4c7edd54a7ced58877258b87f7efd3f892/vocab.json", "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163", "bytes": 1720044, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-es/resolve/4b002a4c7edd54a7ced58877258b87f7efd3f892/config.json", "sha256": "499eae1f97eeba63172fc884f92fd727ae803b7ceb79c0f653aa4b011152af2f", "bytes": 1468, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-es-en",
+      "version": "eadfd7c658a9",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["es", "en"],
+      "license": "Apache-2.0",
+      "displayName": "Spanish to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from Spanish to English (~110 MB).",
+      "installedBytes": 115659947,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/eadfd7c658a9d8929ac3b8e996b68a68e2c7d480/onnx/encoder_model_quantized.onnx", "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18", "bytes": 52899742, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/eadfd7c658a9d8929ac3b8e996b68a68e2c7d480/onnx/decoder_model_merged_quantized.onnx", "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa", "bytes": 60212804, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/eadfd7c658a9d8929ac3b8e996b68a68e2c7d480/source.spm", "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3", "bytes": 825924, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/eadfd7c658a9d8929ac3b8e996b68a68e2c7d480/vocab.json", "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163", "bytes": 1720044, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-es-en/resolve/eadfd7c658a9d8929ac3b8e996b68a68e2c7d480/config.json", "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d", "bytes": 1433, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-it",
+      "version": "075406e3c8c2",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "it"],
+      "license": "Apache-2.0",
+      "displayName": "English to Italian (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to Italian (~126 MB).",
+      "installedBytes": 131869989,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-it/resolve/075406e3c8c2c30634d4a1bd8f00c21d9e162011/onnx/encoder_model_quantized.onnx", "sha256": "b51c5110c7ba356ef01ee400d427afe162e657de1d7a2e9a40deedd811b49e6f", "bytes": 60597150, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-it/resolve/075406e3c8c2c30634d4a1bd8f00c21d9e162011/onnx/decoder_model_merged_quantized.onnx", "sha256": "f9db146ed7665ea7d437dc4df564e3af5df923366de4d52aaf2c4b4e3e4ae4f1", "bytes": 67970348, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-it/resolve/075406e3c8c2c30634d4a1bd8f00c21d9e162011/source.spm", "sha256": "2efff2c37e51842c2817a6770280979b5dd803cebbe2928e576d42a888f89537", "bytes": 789468, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-it/resolve/075406e3c8c2c30634d4a1bd8f00c21d9e162011/vocab.json", "sha256": "40c98ffc0013f2f09ed9127418131738ad9c2de4d8f7f52d52532332bb2bf78c", "bytes": 2511647, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-it/resolve/075406e3c8c2c30634d4a1bd8f00c21d9e162011/config.json", "sha256": "1cf40ab3aa16e8b6ea7c9766981de1da705a161564c0d5ad187c1e62e5c8ee85", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-it-en",
+      "version": "fd0b89b9c052",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["it", "en"],
+      "license": "Apache-2.0",
+      "displayName": "Italian to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from Italian to English (~126 MB).",
+      "installedBytes": 132266808,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-it-en/resolve/fd0b89b9c052adc1f2f64152f555aa17353728be/onnx/encoder_model_quantized.onnx", "sha256": "a025d2d85c90da23880116b67175e43e71921d8d2bf446b9f1eacdc86015aa4c", "bytes": 60773278, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-it-en/resolve/fd0b89b9c052adc1f2f64152f555aa17353728be/onnx/decoder_model_merged_quantized.onnx", "sha256": "aebc2789cd2ef8062fbda020bac90b61e68458ba98a4c43cea63c1d2310ba2b8", "bytes": 68147852, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-it-en/resolve/fd0b89b9c052adc1f2f64152f555aa17353728be/source.spm", "sha256": "1bd307e2756991d470e4b40172147f7889b46a323b1a9a2150e66274825b1f21", "bytes": 813709, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-it-en/resolve/fd0b89b9c052adc1f2f64152f555aa17353728be/vocab.json", "sha256": "08e5b03ab20b2b9b85d41aed1b36dce2650afcb6e96274a06b7869b2e06884d5", "bytes": 2530593, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-it-en/resolve/fd0b89b9c052adc1f2f64152f555aa17353728be/config.json", "sha256": "4b82a23b7a91b213a934db70d0a33712a739fdd7c5686b02d89642d7dcfc7ac4", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-ru",
+      "version": "e050376e9601",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "ru"],
+      "license": "Apache-2.0",
+      "displayName": "English to Russian (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to Russian (~109 MB).",
+      "installedBytes": 114090975,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-ru/resolve/e050376e960175e8ddc5cff85025dc8436cddd68/onnx/encoder_model_quantized.onnx", "sha256": "97f28d8295d231b7da721ded06fa8c034787df2122cd8f85b904abdc4d15bd53", "bytes": 51628446, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-ru/resolve/e050376e960175e8ddc5cff85025dc8436cddd68/onnx/decoder_model_merged_quantized.onnx", "sha256": "7efefcd793a5663bc204224a92a123524f3dfe2ffad59e5f73d6734d1b11ad04", "bytes": 58931576, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-ru/resolve/e050376e960175e8ddc5cff85025dc8436cddd68/source.spm", "sha256": "16bebef1389a0b8ab452772c4e35b9e605e5713f8ac7baa71ca701394eaa086d", "bytes": 802781, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-ru/resolve/e050376e960175e8ddc5cff85025dc8436cddd68/vocab.json", "sha256": "5cf0d95d930d8d3e783c9e2f46a72f08b43a18060dab4ddefbcb66a733efedcb", "bytes": 2726796, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-ru/resolve/e050376e960175e8ddc5cff85025dc8436cddd68/config.json", "sha256": "db16bf0ea7bac239273214c3b9ab44577884227371a9a25e0191b7baf8d6f167", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-ru-en",
+      "version": "afe8c6c738ec",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["ru", "en"],
+      "license": "CC-BY-4.0",
+      "displayName": "Russian to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from Russian to English (~109 MB).",
+      "installedBytes": 114368363,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-ru-en/resolve/afe8c6c738ec81b6d033fd8f44f9678a639a7c67/onnx/encoder_model_quantized.onnx", "sha256": "c10df0466540534bb70c4402d539c349b8bfa9968184cad89f51408cf13e7eb7", "bytes": 51628446, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-ru-en/resolve/afe8c6c738ec81b6d033fd8f44f9678a639a7c67/onnx/decoder_model_merged_quantized.onnx", "sha256": "25e7ff97b201bce64ab9c39749761d657b70b8602bcbc1ce01c67f713e90ffdf", "bytes": 58931576, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-ru-en/resolve/afe8c6c738ec81b6d033fd8f44f9678a639a7c67/source.spm", "sha256": "745998e51ba5b058e38b7ac7765c25c43ed5c1c39cc92b27163b9b2e323c9d7c", "bytes": 1080169, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-ru-en/resolve/afe8c6c738ec81b6d033fd8f44f9678a639a7c67/vocab.json", "sha256": "5cf0d95d930d8d3e783c9e2f46a72f08b43a18060dab4ddefbcb66a733efedcb", "bytes": 2726796, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-ru-en/resolve/afe8c6c738ec81b6d033fd8f44f9678a639a7c67/config.json", "sha256": "60dc7d0906dbe42a1d740cdd7e84ce1534685b81fbe16005a0301adac69086ce", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-uk",
+      "version": "e6ca58729298",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "uk"],
+      "license": "Apache-2.0",
+      "displayName": "English to Ukrainian (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to Ukrainian (~108 MB).",
+      "installedBytes": 112903861,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-uk/resolve/e6ca587292984b343fd829b6430ed55858496525/onnx/encoder_model_quantized.onnx", "sha256": "234c3738c258b3b7c913452a4ab6203b1a24f459355af8ef563dd4d94792d087", "bytes": 51151774, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-uk/resolve/e6ca587292984b343fd829b6430ed55858496525/onnx/decoder_model_merged_quantized.onnx", "sha256": "0892312ea1d359fb749b16deb5005246eb17974bd2b5424344b0e9ae83e0a142", "bytes": 58451180, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-uk/resolve/e6ca587292984b343fd829b6430ed55858496525/source.spm", "sha256": "4dc9157e60a15b157c2f3d5f892379b03aed111c9fe8ac7cecba5f2aa56379ef", "bytes": 808645, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-uk/resolve/e6ca587292984b343fd829b6430ed55858496525/vocab.json", "sha256": "e8b45188b1db6a4e0f960813e1bd493948ab0bc4d57b069ea03e77a78b7567d4", "bytes": 2490886, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-uk/resolve/e6ca587292984b343fd829b6430ed55858496525/config.json", "sha256": "ebc0566353109870e23f338060577d54803ca5d6eb97f1752d53f7402ab92dfb", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-uk-en",
+      "version": "b2ad6afa424a",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["uk", "en"],
+      "license": "Apache-2.0",
+      "displayName": "Ukrainian to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from Ukrainian to English (~108 MB).",
+      "installedBytes": 113102821,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-uk-en/resolve/b2ad6afa424aaeff8913ff350860b7a7b7c0a607/onnx/encoder_model_quantized.onnx", "sha256": "5e8c4c7e88742efa0a8e013f3897f17e29357d54b8c86a13472669546d6ed561", "bytes": 51151774, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-uk-en/resolve/b2ad6afa424aaeff8913ff350860b7a7b7c0a607/onnx/decoder_model_merged_quantized.onnx", "sha256": "ffa6d28d5fa0ff4ed930969d9ca4bac2d80ff11172198e93dc6332db49ddb36b", "bytes": 58451180, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-uk-en/resolve/b2ad6afa424aaeff8913ff350860b7a7b7c0a607/source.spm", "sha256": "7abd810b2df512e6fe177f8732f6a0b3107614c84cc52aba20d805b4cb0d7b6b", "bytes": 1007605, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-uk-en/resolve/b2ad6afa424aaeff8913ff350860b7a7b7c0a607/vocab.json", "sha256": "e8b45188b1db6a4e0f960813e1bd493948ab0bc4d57b069ea03e77a78b7567d4", "bytes": 2490886, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-uk-en/resolve/b2ad6afa424aaeff8913ff350860b7a7b7c0a607/config.json", "sha256": "40aceb41a0b2d5822100b08cf6b80f13a246e1104ec4bdf0904d62661b75063a", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-nl",
+      "version": "c3a0541231a7",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "nl"],
+      "license": "Apache-2.0",
+      "displayName": "English to Dutch (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to Dutch (~112 MB).",
+      "installedBytes": 117781475,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-nl/resolve/c3a0541231a7329b4492809fc2bd7ab7d2ceb0bc/onnx/encoder_model_quantized.onnx", "sha256": "0febb990f8ca8ed9fd3e0017dfcb55ec5293999f20ead81d2bb4370e9e3120ff", "bytes": 53937565, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-nl/resolve/c3a0541231a7329b4492809fc2bd7ab7d2ceb0bc/onnx/decoder_model_merged_quantized.onnx", "sha256": "5f8034fddc4cdcb6fa6c3b64a06e1cd9b1955c0c6dcd13e0e47610ab99ac4a99", "bytes": 61258735, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-nl/resolve/c3a0541231a7329b4492809fc2bd7ab7d2ceb0bc/source.spm", "sha256": "d05781fde84b8793191528a7a176e1b17f96265388f602379ee6ae3139f59141", "bytes": 789525, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-nl/resolve/c3a0541231a7329b4492809fc2bd7ab7d2ceb0bc/vocab.json", "sha256": "b1fba91c620564d90848c5f77b03f13d17949790f8e7c7741e4a8ea13b8b0d91", "bytes": 1794274, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-nl/resolve/c3a0541231a7329b4492809fc2bd7ab7d2ceb0bc/config.json", "sha256": "3469caf791a6a038451e418d4254434087c94afc7d9676c03d38b9c64ce258c5", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-nl-en",
+      "version": "82c42d95d150",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["nl", "en"],
+      "license": "Apache-2.0",
+      "displayName": "Dutch to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from Dutch to English (~112 MB).",
+      "installedBytes": 117805818,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-nl-en/resolve/82c42d95d1508037cbe7172d85fd4e940a2f3584/onnx/encoder_model_quantized.onnx", "sha256": "7b8b1e9071bed8e2394e3bd2f65b952700b1dd1293d087141134c8bac018653b", "bytes": 53937566, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-nl-en/resolve/82c42d95d1508037cbe7172d85fd4e940a2f3584/onnx/decoder_model_merged_quantized.onnx", "sha256": "ad4df9a08f16952c0d9ee06807f54d62fcd07a9109c2c0b8ea05a4422d7bf4d7", "bytes": 61258736, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-nl-en/resolve/82c42d95d1508037cbe7172d85fd4e940a2f3584/source.spm", "sha256": "f538d23d4b30641cd97c608d2a83890d503aa1286a5560f19ef949404a786e94", "bytes": 813866, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-nl-en/resolve/82c42d95d1508037cbe7172d85fd4e940a2f3584/vocab.json", "sha256": "b1fba91c620564d90848c5f77b03f13d17949790f8e7c7741e4a8ea13b8b0d91", "bytes": 1794274, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-nl-en/resolve/82c42d95d1508037cbe7172d85fd4e940a2f3584/config.json", "sha256": "e03f36d5475954f1c09b08d0da68d6ea06a051e299a399e740554ed768d2a99c", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-hi",
+      "version": "7aad72006a15",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "hi"],
+      "license": "Apache-2.0",
+      "displayName": "English to Hindi (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to Hindi (~108 MB).",
+      "installedBytes": 113011485,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-hi/resolve/7aad72006a1588a9c3485ed6203aed99eebbc872/onnx/encoder_model_quantized.onnx", "sha256": "3045cd6eaf06db96cff853204d6f0ffeb0c5af238a4f5a87a19fcaa94f7493c4", "bytes": 51337630, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-hi/resolve/7aad72006a1588a9c3485ed6203aed99eebbc872/onnx/decoder_model_merged_quantized.onnx", "sha256": "8baba43a14b15ca4543d30ab36e7d34f2e516fb9af7e0b83b77a5e6a6f66d198", "bytes": 58638488, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-hi/resolve/7aad72006a1588a9c3485ed6203aed99eebbc872/source.spm", "sha256": "fd4e951487aed00bae6a6c2ee4ef5d8d1db05fd098b19b608046c9334b58d24d", "bytes": 812240, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-hi/resolve/7aad72006a1588a9c3485ed6203aed99eebbc872/vocab.json", "sha256": "be02f5dfb85054d4f25089f6b347b69d32e98ed4c3d181ed0c789904eb1e3d3b", "bytes": 2221738, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-hi/resolve/7aad72006a1588a9c3485ed6203aed99eebbc872/config.json", "sha256": "2f7015bbf571018afd1a365d1ade99a648bc89edf3146be93ec0e23cbffd6302", "bytes": 1389, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-hi-en",
+      "version": "99853100ed9d",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["hi", "en"],
+      "license": "Apache-2.0",
+      "displayName": "Hindi to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from Hindi to English (~107 MB).",
+      "installedBytes": 112368849,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-hi-en/resolve/99853100ed9d932987a6816e8cf7b1b6742a6116/onnx/encoder_model_quantized.onnx", "sha256": "dc5a1b084a83019bbb9798809dea5f2d16cc30a9a257238ec93120b3c2892ebf", "bytes": 50916254, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-hi-en/resolve/99853100ed9d932987a6816e8cf7b1b6742a6116/onnx/decoder_model_merged_quantized.onnx", "sha256": "52655659006c8ce742cc761282d49b3be4e73bfbf080f1b6a546aa96170d5813", "bytes": 58213820, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-hi-en/resolve/99853100ed9d932987a6816e8cf7b1b6742a6116/source.spm", "sha256": "dd20c408ec4568361d32b41080e3f6fa5b82895135bd25c2747b2c145e42d07b", "bytes": 1057690, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-hi-en/resolve/99853100ed9d932987a6816e8cf7b1b6742a6116/vocab.json", "sha256": "83bf3ef5541c374f1796405a135ffa24d50665f1fcfdb5825f603c70166b4740", "bytes": 2179709, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-hi-en/resolve/99853100ed9d932987a6816e8cf7b1b6742a6116/config.json", "sha256": "871af963159a6d00721312fc21782633a389461b6dab23c76cd7c0e68236764d", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-en-id",
+      "version": "b3b41f654c2f",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["en", "id"],
+      "license": "Apache-2.0",
+      "displayName": "English to Indonesian (OPUS-MT)",
+      "description": "Fast on-device neural translator from English to Indonesian (~100 MB).",
+      "installedBytes": 104786089,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-id/resolve/b3b41f654c2fb3286d007dee1da7b0f47fd27d82/onnx/encoder_model_quantized.onnx", "sha256": "9bfc9cf0f400f86ec11da24b2f56380fcfabab17fb2dbcf7bb4c1754b7076e24", "bytes": 47674781, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-id/resolve/b3b41f654c2fb3286d007dee1da7b0f47fd27d82/onnx/decoder_model_merged_quantized.onnx", "sha256": "0a59ebfe85137a21055d9f73d9f83a59487f0cff31db452c7db3b6cdeca8e7c2", "bytes": 54947023, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-id/resolve/b3b41f654c2fb3286d007dee1da7b0f47fd27d82/source.spm", "sha256": "e88300911c2c573ec5526777a1e84bae698d20925b82dcef9c7248bb0e537ed0", "bytes": 795925, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-id/resolve/b3b41f654c2fb3286d007dee1da7b0f47fd27d82/vocab.json", "sha256": "cda834905a5d478c54a73abc98cc9155dc58217baa130cdf165411265b760d6b", "bytes": 1366984, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-en-id/resolve/b3b41f654c2fb3286d007dee1da7b0f47fd27d82/config.json", "sha256": "dc133cd3b445e4af3808fb7bfac9a0424611a10da64b94668f6865b28d4214f4", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "opus-mt-id-en",
+      "version": "c38ef36c843b",
+      "kind": "TRANSLATOR",
+      "engine": "marian",
+      "tier": "standard",
+      "languages": ["id", "en"],
+      "license": "Apache-2.0",
+      "displayName": "Indonesian to English (OPUS-MT)",
+      "description": "Fast on-device neural translator from Indonesian to English (~100 MB).",
+      "installedBytes": 104790853,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/opus-mt-id-en/resolve/c38ef36c843b71177da903442835c3c870975fd6/onnx/encoder_model_quantized.onnx", "sha256": "c5ab889ecf81e120e53f0f39800c0609d8d77b6c4a32212d73a85e3cfeb66293", "bytes": 47674782, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-id-en/resolve/c38ef36c843b71177da903442835c3c870975fd6/onnx/decoder_model_merged_quantized.onnx", "sha256": "d65eeab370c2873bdf22a7b2b311f0f636aa693b8edd55c60b6b1db8473268dd", "bytes": 54947024, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-id-en/resolve/c38ef36c843b71177da903442835c3c870975fd6/source.spm", "sha256": "2a8fefe71c7f26cb0c6aa1b9f0cc0f8d18006b20fe41c547af7f25b9c8333465", "bytes": 800687, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-id-en/resolve/c38ef36c843b71177da903442835c3c870975fd6/vocab.json", "sha256": "cda834905a5d478c54a73abc98cc9155dc58217baa130cdf165411265b760d6b", "bytes": 1366984, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/opus-mt-id-en/resolve/c38ef36c843b71177da903442835c3c870975fd6/config.json", "sha256": "e8fe07ea417e891275ce8e44588b34148bc04861be03ed8a3287e34e99e91bf6", "bytes": 1376, "unpack": {"type": "file", "name": "config.json"}}
+      ]
+    },
+    {
+      "id": "m2m100-418m",
+      "version": "9c374f0b7aca",
+      "kind": "TRANSLATOR",
+      "engine": "m2m100",
+      "tier": "large",
+      "multilingual": true,
+      "languages": ["ja", "en", "zh", "ko", "es", "fr", "de", "it", "pt", "ru", "uk", "nl", "pl", "hi", "ar", "id", "vi", "tr"],
+      "license": "MIT",
+      "displayName": "M2M100 418M (Direct Multilingual Translator)",
+      "description": "Single all-to-all translator (~616 MB) covering all 18 major languages directly without pivoting through English; slower than OPUS-MT.",
+      "installedBytes": 646105468,
+      "artifacts": [
+        {"url": "https://huggingface.co/Xenova/m2m100_418M/resolve/9c374f0b7aca709787cea97b047bfbbd1559d177/onnx/encoder_model_quantized.onnx", "sha256": "13a94e354a9140764eb81102d77d3ec6952d796e6f113c651eeb3c3443da0386", "bytes": 287856370, "unpack": {"type": "file", "name": "encoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/m2m100_418M/resolve/9c374f0b7aca709787cea97b047bfbbd1559d177/onnx/decoder_model_merged_quantized.onnx", "sha256": "007654bcabb6cea6fd3bde34ce933137b431330b3755781145d7b6906270b45a", "bytes": 344128178, "unpack": {"type": "file", "name": "decoder.onnx"}},
+        {"url": "https://huggingface.co/Xenova/m2m100_418M/resolve/9c374f0b7aca709787cea97b047bfbbd1559d177/sentencepiece.bpe.model", "sha256": "d8f7c76ed2a5e0822be39f0a4f95a55eb19c78f4593ce609e2edbc2aea4d380a", "bytes": 2423393, "unpack": {"type": "file", "name": "source.spm"}},
+        {"url": "https://huggingface.co/Xenova/m2m100_418M/resolve/9c374f0b7aca709787cea97b047bfbbd1559d177/vocab.json", "sha256": "b6e77e474aeea8f441363aca7614317c06381f3eacfe10fb9856d5081d1074cc", "bytes": 3708092, "unpack": {"type": "file", "name": "vocab.json"}},
+        {"url": "https://huggingface.co/Xenova/m2m100_418M/resolve/9c374f0b7aca709787cea97b047bfbbd1559d177/config.json", "sha256": "1dbdf77ddc7809acd4c54ccf0eab46f840b40174afb1b6f6de8787244e832938", "bytes": 908, "unpack": {"type": "file", "name": "config.json"}},
+        {"url": "https://huggingface.co/Xenova/m2m100_418M/resolve/9c374f0b7aca709787cea97b047bfbbd1559d177/tokenizer.json", "sha256": "03d9e111731c2d71f39a2c2a88499743e4c251385d07f0384b4349a23ba54363", "bytes": 7988527, "unpack": {"type": "file", "name": "tokenizer.json"}}
+      ]
+    }
+  ]
+}

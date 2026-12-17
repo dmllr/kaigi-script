@@ -1,0 +1,208 @@
+{
+    "sourceNotice": "Kaigi Script is built with open-source software and on-device models. Eigen (MPL-2.0, unmodified) source code is available at https://gitlab.com/libeigen/eigen. Downloadable speech and translation models are fetched directly from their publishers on demand and are not redistributed inside the APK.",
+    "sections": [
+        {
+            "id": "NATIVE",
+            "title": "Speech & translation engines (native C/C++ code)"
+        },
+        {
+            "id": "APP",
+            "title": "App libraries (Kotlin & Android)"
+        },
+        {
+            "id": "MODELS",
+            "title": "Downloadable models (fetched on demand from publishers, not bundled)"
+        }
+    ],
+    "components": [
+        {
+            "name": "sherpa-onnx (k2-fsa)",
+            "version": "v1.13.8",
+            "license": "Apache-2.0",
+            "url": "https://github.com/k2-fsa/sherpa-onnx",
+            "file": "apache-2.0.txt",
+            "section": "NATIVE",
+            "note": "On-device speech recognition, VAD, speech enhancement, and speaker embeddings."
+        },
+        {
+            "name": "ONNX Runtime (Microsoft)",
+            "version": "1.31.0",
+            "license": "MIT",
+            "url": "https://github.com/microsoft/onnxruntime",
+            "file": "mit.txt",
+            "section": "NATIVE",
+            "note": "Single shared neural inference runtime; telemetry initializer stripped from app manifest."
+        },
+        {
+            "name": "SentencePiece (Google)",
+            "version": "v0.2.1",
+            "license": "Apache-2.0",
+            "url": "https://github.com/google/sentencepiece",
+            "file": "apache-2.0.txt",
+            "section": "NATIVE",
+            "note": "Subword tokenizer for OPUS-MT and M2M100 translation models."
+        },
+        {
+            "name": "kaldi-native-fbank / kaldi-decoder / kaldifst / OpenFST",
+            "version": "pinned",
+            "license": "Apache-2.0",
+            "url": "https://github.com/csukuangfj/kaldi-native-fbank",
+            "file": "apache-2.0.txt",
+            "section": "NATIVE",
+            "note": ""
+        },
+        {
+            "name": "KissFFT",
+            "version": "pinned",
+            "license": "BSD-3-Clause",
+            "url": "https://github.com/mborgerding/kissfft",
+            "file": "bsd-3-clause.txt",
+            "section": "NATIVE",
+            "note": ""
+        },
+        {
+            "name": "nlohmann/json",
+            "version": "v3.12.0",
+            "license": "MIT",
+            "url": "https://github.com/nlohmann/json",
+            "file": "mit.txt",
+            "section": "NATIVE",
+            "note": ""
+        },
+        {
+            "name": "Eigen",
+            "version": "5.0.1",
+            "license": "MPL-2.0",
+            "url": "https://gitlab.com/libeigen/eigen",
+            "file": "mpl-2.0.txt",
+            "section": "NATIVE",
+            "note": "Unmodified linear algebra library used by sherpa-onnx and ONNX Runtime."
+        },
+        {
+            "name": "AndroidX, Jetpack Compose, Material 3, Room",
+            "version": "2026.09.00",
+            "license": "Apache-2.0",
+            "url": "https://developer.android.com/jetpack/androidx",
+            "file": "apache-2.0.txt",
+            "section": "APP",
+            "note": ""
+        },
+        {
+            "name": "Kotlin, kotlinx.coroutines, kotlinx.serialization",
+            "version": "2.4.21",
+            "license": "Apache-2.0",
+            "url": "https://kotlinlang.org",
+            "file": "apache-2.0.txt",
+            "section": "APP",
+            "note": ""
+        },
+        {
+            "name": "Ktor Client & OkHttp",
+            "version": "3.6.0",
+            "license": "Apache-2.0",
+            "url": "https://ktor.io",
+            "file": "apache-2.0.txt",
+            "section": "APP",
+            "note": "Used solely for SHA-256 verified model downloads."
+        },
+        {
+            "name": "Apache Commons Compress",
+            "version": "1.28.0",
+            "license": "Apache-2.0",
+            "url": "https://commons.apache.org/proper/commons-compress/",
+            "file": "apache-2.0.txt",
+            "section": "APP",
+            "note": "Streaming tar.bz2 extraction for model packages."
+        },
+        {
+            "name": "Silero VAD v4",
+            "version": "v4",
+            "license": "MIT",
+            "url": "https://github.com/snakers4/silero-vad",
+            "file": "mit.txt",
+            "section": "MODELS",
+            "note": "Voice activity detection."
+        },
+        {
+            "name": "GTCRN & DPDFNet-2 Speech Enhancement",
+            "version": "simple / v2",
+            "license": "MIT",
+            "url": "https://github.com/k2-fsa/sherpa-onnx",
+            "file": "mit.txt",
+            "section": "MODELS",
+            "note": "Neural noise suppressors."
+        },
+        {
+            "name": "3D-Speaker CAM++ & ERes2NetV2",
+            "version": "16k",
+            "license": "Apache-2.0",
+            "url": "https://github.com/modelscope/3D-Speaker",
+            "file": "apache-2.0.txt",
+            "section": "MODELS",
+            "note": "Speaker voice embedding models."
+        },
+        {
+            "name": "NVIDIA Parakeet 0.6B JA & TitaNet-Small",
+            "version": "0.6B / small",
+            "license": "CC-BY-4.0",
+            "url": "https://huggingface.co/nvidia",
+            "file": "cc-by-4.0.txt",
+            "section": "MODELS",
+            "note": "Japanese speech recognition and lightweight speaker embeddings."
+        },
+        {
+            "name": "SenseVoice Small",
+            "version": "2024-07-17",
+            "license": "FunASR Model License",
+            "url": "https://github.com/FunAudioLLM/SenseVoice",
+            "file": "funasr-model-license.txt",
+            "section": "MODELS",
+            "note": "Fast punctuated ASR for Japanese, English, Chinese, and Korean."
+        },
+        {
+            "name": "ReazonSpeech Zipformer ja-en",
+            "version": "2025-01-17",
+            "license": "Apache-2.0",
+            "url": "https://github.com/reazon-research/ReazonSpeech",
+            "file": "apache-2.0.txt",
+            "section": "MODELS",
+            "note": "Ultra-fast bilingual Japanese/English ASR."
+        },
+        {
+            "name": "GigaAM v3 Russian",
+            "version": "v3",
+            "license": "MIT",
+            "url": "https://github.com/salute-developers/GigaAM",
+            "file": "mit.txt",
+            "section": "MODELS",
+            "note": "Dedicated Russian speech recognizer with punctuation."
+        },
+        {
+            "name": "OpenAI Whisper Base / Small (sherpa-onnx int8)",
+            "version": "int8",
+            "license": "MIT",
+            "url": "https://github.com/openai/whisper",
+            "file": "mit.txt",
+            "section": "MODELS",
+            "note": "Multilingual speech recognition."
+        },
+        {
+            "name": "OPUS-MT / Helsinki-NLP Translation Models",
+            "version": "Xenova ONNX",
+            "license": "Apache-2.0 / CC-BY-4.0",
+            "url": "https://github.com/Helsinki-NLP/Opus-MT",
+            "file": "apache-2.0.txt",
+            "section": "MODELS",
+            "note": "Per-language neural translation pairs (en-de and ru-en are CC-BY-4.0)."
+        },
+        {
+            "name": "Meta M2M100 418M (Xenova ONNX)",
+            "version": "418M",
+            "license": "MIT",
+            "url": "https://github.com/facebookresearch/fairseq",
+            "file": "mit.txt",
+            "section": "MODELS",
+            "note": "Direct multilingual any-to-any translation."
+        }
+    ]
+}

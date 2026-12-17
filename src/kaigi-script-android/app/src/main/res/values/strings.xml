@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kaigi Script</string>
+    <string name="app_tagline">Private, on-device meeting transcription and translation</string>
+
+    <!-- Bottom navigation tabs -->
+    <string name="tab_meeting">Meeting</string>
+    <string name="tab_history">History</string>
+    <string name="tab_models">Models</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_recording">Live meeting recording</string>
+    <string name="notification_recording_title">Kaigi Script is recording</string>
+    <string name="notification_recording_text">Transcribing meeting audio on device</string>
+
+    <!-- Common actions -->
+    <string name="action_start">Start</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_file">Audio file</string>
+    <string name="action_save_export">Save / Share</string>
+    <string name="action_save_file">Save as file</string>
+    <string name="action_share">Share</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_back">Back</string>
+    <string name="action_download">Download</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_open_models">Manage models</string>
+
+    <!-- Meeting screen -->
+    <string name="meeting_language_label">Meeting language</string>
+    <string name="target_language_label">Translate into</string>
+    <string name="auto_translate_chip">Auto-translate</string>
+    <string name="missing_models_title">Models needed (%1$s)</string>
+    <string name="missing_models_body">Download these open-source models once to run fully offline.</string>
+    <string name="download_missing_cta">Download %1$s</string>
+    <string name="status_loading_models">Loading on-device models…</string>
+    <string name="status_recording">Listening live</string>
+    <string name="status_transcribing_file">Transcribing audio file…</string>
+    <string name="status_refining_speakers">Refining speaker labels…</string>
+    <string name="status_ready">Ready to transcribe</string>
+    <string name="status_speaking">Speaking</string>
+    <string name="status_idle">Quiet</string>
+    <string name="status_gain_fmt">Gain +%1$.0f dB</string>
+    <string name="status_snr_fmt">SNR %1$.0f dB</string>
+    <string name="status_speakers_fmt">%1$d speakers</string>
+    <string name="meeting_empty_hint">Tap Start to transcribe a live meeting, or choose Audio file to transcribe a recording. All audio stays on your device.</string>
+    <string name="permission_mic_required">Microphone permission is required for live meeting transcription.</string>
+    <string name="speaker_default_prefix">Speaker</string>
+    <string name="rename_speaker_title">Rename speaker</string>
+    <string name="rename_speaker_hint">Speaker name (leave blank for default)</string>
+    <string name="view_both">Both</string>
+    <string name="view_original">Original</string>
+    <string name="view_translated">Translated</string>
+
+    <!-- Export popup dialog -->
+    <string name="export_dialog_title">Choose script to save</string>
+    <string name="export_dialog_subtitle">Select which version of this meeting script you want to export.</string>
+    <string name="export_option_original_title">Original script</string>
+    <string name="export_option_original_desc">Save the transcribed meeting text in its spoken language.</string>
+    <string name="export_option_translated_title">Translated script</string>
+    <string name="export_option_translated_desc">Save only the translated meeting text.</string>
+    <string name="export_option_bilingual_title">Both (original + translation)</string>
+    <string name="export_option_bilingual_desc">Keep each spoken line together with its translation underneath.</string>
+    <string name="export_no_translation_note">Translation was not enabled for this session.</string>
+    <string name="export_saved_toast">Transcript saved</string>
+    <string name="export_failed_toast">Could not save transcript</string>
+    <string name="share_chooser_title">Share meeting script</string>
+
+    <!-- History screen -->
+    <string name="history_title">Meeting history</string>
+    <string name="history_empty">No saved meeting scripts yet. Recorded and file-transcribed meetings appear here automatically.</string>
+    <string name="history_utterance_count_fmt">%1$d lines</string>
+    <string name="history_translated_badge">Translated</string>
+    <string name="delete_session_title">Delete meeting script?</string>
+    <string name="delete_session_body">This permanently removes the saved transcript from this device.</string>
+
+    <!-- Models screen -->
+    <string name="models_title">On-device models</string>
+    <string name="models_subtitle">Models download directly from their publishers, are verified with SHA-256, and stay in app storage.</string>
+    <string name="models_filter_hint">Filter models or languages</string>
+    <string name="models_section_frontend">Core speech front-end &amp; noise reduction</string>
+    <string name="models_section_asr">Speech recognition</string>
+    <string name="models_section_speakers">Speaker identification</string>
+    <string name="models_section_translation">Translation</string>
+    <string name="model_installed">Installed</string>
+    <string name="model_downloading_fmt">Downloading %1$d%%</string>
+    <string name="model_verifying_fmt">Verifying %1$d%%</string>
+    <string name="model_unpacking_fmt">Unpacking %1$d%%</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_audio">Audio enhancement</string>
+    <string name="settings_auto_volume_title">Auto volume (Speech AGC)</string>
+    <string name="settings_auto_volume_desc">Automatically boosts quiet or distant speakers up to +40 dB while gently limiting loud peaks. Recommended on for table microphones.</string>
+    <string name="settings_auto_denoise_title">Auto denoising</string>
+    <string name="settings_auto_denoise_desc">Measures room noise live and activates the light GTCRN denoiser only for voice detection when noisy (&lt;16 dB SNR), keeping speech recognition sharp.</string>
+    <string name="settings_manual_denoise_title">Manual noise reduction mode</string>
+
+    <string name="denoise_off_title">Off</string>
+    <string name="denoise_off_desc">No neural denoising. Best for quiet rooms or close-talk microphones.</string>
+    <string name="denoise_gtcrn_vad_title">Light Voice-Detector Denoiser (GTCRN, VAD-only)</string>
+    <string name="denoise_gtcrn_vad_desc">Cleans background fan/room noise only for speech detection while sending clean audio to speech recognition.</string>
+    <string name="denoise_gtcrn_full_title">Full Light Denoiser (GTCRN)</string>
+    <string name="denoise_gtcrn_full_desc">Applies lightweight neural noise removal to both speech detection and recognition audio.</string>
+    <string name="denoise_dpdfnet_title">Deep Spectral Denoiser (DPDFNet-2)</string>
+    <string name="denoise_dpdfnet_desc">Heavier dual-path spectral noise suppressor (~10 MB) for very loud rooms; higher CPU use and may soften faint words.</string>
+
+    <string name="settings_section_asr">Speech recognition</string>
+    <string name="settings_asr_quality_title">Recognition model profile</string>
+    <string name="asr_quality_accurate">Accurate (Recommended)</string>
+    <string name="asr_quality_fast">Fast</string>
+    <string name="asr_quality_ultra_fast">Ultra-Fast (Low power)</string>
+
+    <string name="settings_section_speakers">Speaker separation</string>
+    <string name="settings_speaker_id_title">Identify speakers</string>
+    <string name="settings_speaker_id_desc">Groups voices live as Speaker 1, Speaker 2, and refines labels across the full meeting when recording stops.</string>
+    <string name="settings_speaker_model_title">Speaker fingerprint model</string>
+
+    <string name="settings_section_translation">Auto-translation</string>
+    <string name="settings_auto_translate_title">Auto-translate meeting script</string>
+    <string name="settings_auto_translate_desc">Translates each spoken line on device as it finishes while keeping both original and translated scripts.</string>
+    <string name="settings_multilingual_mt_title">Higher-quality direct translator (M2M100 418M)</string>
+    <string name="settings_multilingual_mt_desc">Uses one large all-to-all model (~616 MB) instead of pivoting non-English pairs through English. Better formal accuracy, slower on CPU.</string>
+
+    <string name="settings_section_recording">Recording</string>
+    <string name="settings_save_wav_title">Save raw microphone audio (.wav)</string>
+    <string name="settings_save_wav_desc">Stores an uncompressed 16 kHz WAV copy in app storage alongside each live meeting.</string>
+
+    <string name="settings_section_about">About</string>
+    <string name="settings_version_label">Version</string>
+    <string name="settings_licenses_title">Open-source licenses</string>
+    <string name="settings_licenses_desc">View third-party library and model license notices</string>
+
+    <!-- Licenses screen -->
+    <string name="licenses_title">Open-source licenses</string>
+</resources>

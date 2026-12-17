@@ -1,0 +1,10 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt the material for any purpose, even
+commercially, provided appropriate credit is given, a link to the license is
+provided, and any changes made are indicated.
+
+Models covered under CC BY 4.0 (NVIDIA Parakeet 0.6B Japanese, NVIDIA
+TitaNet-Small, OPUS-MT en-de / ru-en) are downloaded directly from their
+publishers on demand and are not bundled inside this APK.

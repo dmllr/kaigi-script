@@ -1,0 +1,57 @@
+# Third-party sources cloned by import_remote
+/_imported/
+
+# Gradle / Android
+.gradle/
+build/
+local.properties
+gradle-daemon-jvm.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# Kotlin
+.kotlin/
+*.hprof
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.fleet/
+
+# Native host builds
+/cmake-build-*/
+/out/
+
+# Python tools: virtual environments and downloaded models/data
+.venv/
+.cache/
+__pycache__/
+
+# Secrets and local signing
+keystore.config
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+secrets.properties
+
+# Large assets fetched by scripts
+*.gguf
+*.onnx
+*.bin
+*.npz
+*.spm
+/data/
+/models/
+
+# OS
+.DS_Store
+Thumbs.db

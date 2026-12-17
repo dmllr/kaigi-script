@@ -1,0 +1,6 @@
+FunASR / SenseVoice Model License
+https://github.com/FunAudioLLM/SenseVoice/blob/main/MODEL_LICENSE
+
+SenseVoice Small is developed by Alibaba Group (FunAudioLLM). The model
+weights are downloaded directly on demand from the k2-fsa/sherpa-onnx
+release mirror and are not bundled inside this APK.
